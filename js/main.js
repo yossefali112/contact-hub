@@ -257,6 +257,7 @@ function displayContacts() {
       '<a href="tel:' + contacts[i].phone + '" class="btn btn-sm btn-primary"><i class="fas fa-phone"></i></a>' +
       '<a href="mailto:' + contacts[i].email + '" class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i></a>' +
       '<button onclick="toggleFavorite(' + contacts[i].id + ')" class="btn btn-sm btn-warning"><i class="' + starClass + '"></i></button>' +
+      '<button onclick="toggleEmergency(' + contacts[i].id + ')" class="btn btn-sm btn-danger"><i class="fas fa-heartbeat"></i></button>' +
       '<button onclick="editContact(' + contacts[i].id + ')" class="btn btn-sm btn-info"><i class="fas fa-pen"></i></button>' +
       '<button onclick="deleteContact(' + contacts[i].id + ')" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>' +
       '</div>' +
@@ -269,15 +270,32 @@ function displayContacts() {
 
   rowData.innerHTML = box;
 }
-
 function displayAll() {
   updateStats();
   displayContacts();
   displaySidebar();
 }
 
-saveContactBtn.addEventListener("click", addContact);
-updateContactBtn.addEventListener("click", updateContact);
-searchInput.addEventListener("input", displayContacts);
+// saveContactBtn.addEventListener("click", addContact);
+// updateContactBtn.addEventListener("click", updateContact);
+// searchInput.addEventListener("input", displayContacts);
 
 displayAll();
+
+function toggleEmergency(id) {
+  for (var i = 0; i < contacts.length; i++) {
+    if (String(contacts[i].id) === String(id)) {
+      if (contacts[i].emergency === true) {
+        contacts[i].emergency = false;
+      } else {
+        contacts[i].emergency = true;
+      }
+    }
+  }
+  saveToStorage();
+  displayAll();
+}
+
+
+
+

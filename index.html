@@ -34,6 +34,7 @@
         </div>
         <div class="navbar-actions">
           <button
+            
             class="btn btn-primary"
             id="addContactBtn"
             data-bs-toggle="modal"
@@ -48,7 +49,7 @@
               <img
                 src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff"
                 alt="Profile"
-              />
+                />
             </div>
           </div>
         </div>
@@ -111,6 +112,7 @@
             <div class="search-bar">
               <i class="fas fa-search"></i>
               <input
+                oninput="displayContacts()"
                 type="text"
                 placeholder="Search contacts..."
                 id="searchInput"
@@ -341,7 +343,7 @@
                   id="changePhotoBtn"
                 >
                   <i class="fas fa-camera"></i> Change Photo
-                </>
+              </label>
                 <input
                   type="file"
                   id="photoInput"
@@ -452,10 +454,14 @@
             >
               Cancel
             </button>
-            <button  type="button" class="btn btn-primary" id="saveContactBtn" >
+            <button  
+            onclick ="addContact()"
+            type="button" class="btn btn-primary" id="saveContactBtn" >
               <i class="fas fa-check"></i> Save Contact
             </button>
-            <button  type="button" class="btn btn-warning d-none" id="updateContactBtn" >
+            <button  
+            onclick="updateContact()"
+            type="button" class="btn btn-warning d-none" id="updateContactBtn" >
               <i class="fas fa-check"></i> update Contact
             </button>
           </div>
