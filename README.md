@@ -15,5 +15,4 @@ HTML, CSS, Bootstrap 5 and plain JavaScript. No frameworks.
 
 ## What I want to improve
 
-- Make the form validation actually block an empty name or phone
 - Make the Change Photo button work
