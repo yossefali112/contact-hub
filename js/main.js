@@ -24,7 +24,7 @@ if (localStorage.getItem("contacts") !== null) {
   contacts = JSON.parse(localStorage.getItem("contacts"));
 }
 
-// Make sure every saved contact has an id
+
 for (var k = 0; k < contacts.length; k++) {
   if (contacts[k].id === undefined || contacts[k].id === null) {
     contacts[k].id = Date.now() + k;
