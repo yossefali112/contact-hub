@@ -56,7 +56,27 @@ function closeModal() {
   }
 }
 
+function checkForm() {
+  if (fullName.value.trim() === "") {
+    fullName.setCustomValidity("Enter the contact name");
+  } else {
+    fullName.setCustomValidity("");
+  }
+
+  if (phoneNumber.value.trim() === "") {
+    phoneNumber.setCustomValidity("Enter the phone number");
+  } else {
+    phoneNumber.setCustomValidity("");
+  }
+
+  return document.getElementById("contactForm").reportValidity();
+}
+
 function addContact() {
+  if (checkForm() === false) {
+    return;
+  }
+
   var contact = {
     id: Date.now(),
     name: fullName.value,
@@ -102,6 +122,10 @@ function editContact(id) {
 }
 
 function updateContact() {
+  if (checkForm() === false) {
+    return;
+  }
+
   for (var i = 0; i < contacts.length; i++) {
     if (String(contacts[i].id) === String(editingId)) {
       contacts[i].name = fullName.value;
@@ -137,27 +161,19 @@ function toggleFavorite(id) {
 }
 
 function deleteContact(id) {
-  Swal.fire({
-    title: "متأكد؟",
-    text: "الكونتاكت هيتمسح خالص",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonText: "امسح",
-    cancelButtonText: "إلغاء"
-  }).then(function (result) {
-    if (result.isConfirmed) {
-      var newContacts = [];
-      for (var i = 0; i < contacts.length; i++) {
-        if (String(contacts[i].id) !== String(id)) {
-          newContacts.push(contacts[i]);
-        }
-      }
-      contacts = newContacts;
-      saveToStorage();
-      displayAll();
-      Swal.fire("اتمسح", "الكونتاكت اتمسح", "success");
+  if (confirm("متأكد؟ الكونتاكت هيتمسح خالص") === false) {
+    return;
+  }
+
+  var newContacts = [];
+  for (var i = 0; i < contacts.length; i++) {
+    if (String(contacts[i].id) !== String(id)) {
+      newContacts.push(contacts[i]);
     }
-  });
+  }
+  contacts = newContacts;
+  saveToStorage();
+  displayAll();
 }
 
 function initials(name) {
