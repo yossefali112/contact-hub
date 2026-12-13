@@ -276,9 +276,7 @@ function displayAll() {
   displaySidebar();
 }
 
-// saveContactBtn.addEventListener("click", addContact);
-// updateContactBtn.addEventListener("click", updateContact);
-// searchInput.addEventListener("input", displayContacts);
+
 
 displayAll();
 
